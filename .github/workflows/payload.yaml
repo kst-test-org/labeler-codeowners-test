@@ -1,12 +1,12 @@
 name: payload
 on:
   pull_request:
-    types: [opened]
+    types: [opened, ready_for_review]
 jobs:
   payload:
     runs-on: ubuntu-latest
     steps:
-      - run: jq '.pull_request.requested_teams' "$GITHUB_EVENT_PATH"
+      - run: jq '{action, draft: .pull_request.draft, requested_teams: [.pull_request.requested_teams[].slug]}' "$GITHUB_EVENT_PATH"
       - uses: actions/upload-artifact@v4
         with:
           name: payload
